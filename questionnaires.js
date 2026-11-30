@@ -142,9 +142,9 @@ async function runDueQuestionnaires(runData) {
 }
 
 
-// Rappel du changement d'application (appli 1 uniquement) : une image et un bouton "J'ai pris connaissance".
-// Affiché après l'essai, à partir du jour settings.reminder_from_day, jusqu'à ce que le participant ait confirmé (avant settings.switch_day).
-function qShowNotice(rs) {
+// Rappel du changement d'application (appli 1 uniquement) : une image par jour (settings.roleScreens.reminders) et un bouton "J'ai pris connaissance".
+// Affiché après l'essai, une fois par jour concerné (jours 20 et 21 par défaut), jusqu'à confirmation.
+function qShowNotice(imageSrc, fallbackText, buttonText) {
 	return new Promise(function (resolve) {
 		qInjectStyle();
 		var overlay = document.createElement('div');
@@ -155,16 +155,16 @@ function qShowNotice(rs) {
 		var btn = document.createElement('button');
 		btn.id = 'q_next';
 		btn.style.marginTop = '3vh';
-		btn.textContent = rs.reminderButtonText || 'J’ai pris connaissance';
+		btn.textContent = buttonText || 'J’ai pris connaissance';
 		img.onerror = function () {
 			img.remove();
 			var p = document.createElement('p');
 			p.style.cssText = 'font-size:6vw;font-weight:600;text-align:center;padding:0 8vw;';
-			p.innerHTML = rs.reminderFallbackText || 'Rappel : à partir de demain, vous devrez utiliser la deuxième application.';
+			p.innerHTML = fallbackText;
 			overlay.insertBefore(p, btn);
 		};
 		btn.onclick = function () { overlay.remove(); resolve(); };
-		img.src = rs.reminderImage || 'images/reminder.jpg';
+		img.src = imageSrc;
 		overlay.appendChild(img);
 		overlay.appendChild(btn);
 		document.body.appendChild(overlay);
@@ -175,13 +175,15 @@ async function runSwitchReminder(runData) {
 	var settings = app_settings;
 	if ((settings.app_role || 'first') !== 'first' || !runData || runData.isDemo) { return; }
 	var day = runData.day || 1;
-	if (!(day >= settings.reminder_from_day && day < settings.switch_day)) { return; }
+	var rs = settings.roleScreens || {};
+	var reminder = (rs.reminders || {})[day];
+	if (!reminder || day >= settings.switch_day) { return; }
 	var test = isTestSubject(settings);
-	if (runData.switchReminderDone || (!test && qLocalDone('reminder', 1))) { return; }
+	if (runData.switchReminderDone || (!test && qLocalDone('reminder', day))) { return; }
 	appRunning = false;
 	var shownTime = new Date();
-	await qShowNotice(settings.roleScreens || {});
+	await qShowNotice(reminder.image, reminder.fallbackText, rs.reminderButtonText);
 	subject_data_worker.postMessage({ switchReminderShownTime: shownTime, switchReminderTime: new Date(), switchReminderDay: day, commitSession: true });
-	qMarkDone('reminder', 1);
+	qMarkDone('reminder', day);
 	appRunning = true;
 }

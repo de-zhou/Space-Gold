@@ -19,7 +19,6 @@ window.app_settings = {
   // Appli 1 ("first") : le jeu jusqu'au jour 21, puis un écran "vous vous êtes trompé·e" (un slip, enregistré). Appli 2 ("second") : un écran d'attente jusqu'au jour 21, puis le jeu.
   app_role: "first",
   switch_day: 22,         // premier jour où la deuxième appli prend le relais
-  reminder_from_day: 20,  // l'appli 1 affiche le rappel (image + bouton) à partir de ce jour, jusqu'à confirmation
   app_url_path: "Space-Gold", // nom du dépôt GitHub de CETTE appli (sert à fabriquer les liens et les manifestes)
   installation_next_step: { // bouton affiché sur la page d'installation de l'appli 1 (null pour l'appli 2)
     url: "https://de-zhou.github.io/Space-Gold-2/index.html?subId={key}",
@@ -32,8 +31,12 @@ window.app_settings = {
     installOkFallbackText: "Installation réussie ✓<br><br>Cette application ne sera utilisée qu’à partir de la 4e semaine.<br>Ne la supprimez pas.",
     notYetImage: "images/not_yet.jpg",        // appli 2, ouvertures suivantes avant le jour 22
     notYetFallbackText: "Cette application n’est pas encore disponible.<br><br>Utilisez l’autre application Space Gold.",
-    reminderImage: "images/reminder.jpg",     // appli 1, rappel du changement d'application
-    reminderFallbackText: "Rappel : à partir de demain, vous devrez utiliser la deuxième application Space Gold.",
+    // Rappel du changement d'application (appli 1) : une image par jour, après l'essai, avec un bouton de confirmation.
+    // Chaque jour listé ici est confirmé séparément (le participant peut voir les deux).
+    reminders: {
+      20: { image: "images/reminder_2_jours.jpg", fallbackText: "Rappel : dans deux jours, vous devrez utiliser la deuxième application Space Gold." },
+      21: { image: "images/reminder_demain.jpg", fallbackText: "Rappel : à partir de demain, vous devrez utiliser la deuxième application Space Gold." }
+    },
     reminderButtonText: "J’ai pris connaissance"
   },
   // Participants de TEST : un lien par condition (199 = groupe A, 299 = groupe B). Ils suivent exactement les mêmes règles que les vrais

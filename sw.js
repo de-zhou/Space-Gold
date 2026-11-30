@@ -1,5 +1,5 @@
 const cachePrefix = 'sg-first-'; // appli 2 : 'sg-second-' (chaque appli a son propre cache, sinon elles s'effaceraient mutuellement)
-const cacheName = cachePrefix + 'v303';
+const cacheName = cachePrefix + 'v304';
 
 // Call Install Event
 self.addEventListener('install', e => {

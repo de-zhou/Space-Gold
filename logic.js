@@ -529,7 +529,7 @@ var logic = {
       waitRequired: waitRequired,
       weekOfExperiment: weekOfExperiment,
       installCheckDone: installCheckDone,
-      switchReminderDone: (subData.switchReminderDay || []).some((d) => !!d),
+      switchReminderDone: (subData.switchReminderDay || []).some((d) => d === dayOfExperiment), // rappel de CE jour déjà confirmé
       srbaiDoneToday: srbaiDoneToday,
       simsDoneThisWeek: simsDoneThisWeek,
     };
