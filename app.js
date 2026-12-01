@@ -123,6 +123,11 @@ async function runApp() {
 	// when we have uniqueEntryID, append stashed information to current sessionName
 	data_helper.appendStashedData();
 
+	// Record that THIS application (first or second) was opened from its icon: from now on, its installation link is no longer usable
+	if (!runData.isDemo) {
+		subject_data_worker.postMessage({ appOpenedRole: (settings.app_role || 'first'), appOpenedTime: startTime, commitSession: true });
+	}
+
 	// END OF THE STUDY (from day 29): only the end image is shown, no trial. The opening is recorded.
 	if (runData.endExperiment) {
 		subject_data_worker.postMessage({ subId: data_helper.get_subject_id(), day: runData.day, group: runData.group, studyEndOpenTime: startTime, dataLoadingTime: (new Date) - startTime, commitSession: true });

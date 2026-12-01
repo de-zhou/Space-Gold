@@ -63,7 +63,9 @@ function prepareSubjectData(subjectData) {
 	// Les ouvertures de contrôle de l'appli 2 (champ secondAppOpenKind) ne doivent pas compter comme "dernière session" :
 	// on les met de côté, pour ne pas perturber la détection de la toute première entrée.
 	var secondAppOpenKinds = [];
+	var appOpenedRoles = [];
 	if (Array.isArray(subjectData)) {
+		appOpenedRoles = subjectData.filter(function (x) { return x && x.appOpenedRole; }).map(function (x) { return x.appOpenedRole; });
 		secondAppOpenKinds = subjectData.filter(function (x) { return x && x.secondAppOpenKind; }).map(function (x) { return x.secondAppOpenKind; });
 		subjectData = subjectData.filter(function (x) { return !(x && x.secondAppOpenKind); });
 	}
@@ -97,6 +99,7 @@ function prepareSubjectData(subjectData) {
 	}
 
 	data.secondAppOpenKinds = secondAppOpenKinds;
+	data.appOpenedRoles = appOpenedRoles;
 	return data;
 }
 

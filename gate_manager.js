@@ -83,12 +83,12 @@ async function checkAndHandlePWA() {
             // Examples of how to manully allow reinstallation for specific subjects (can use one of this line instead of the following uncommented line)
             //if (!!subData.uniqueEntryID.length && subData.subId[subData.subId.length-1]!==313) {
             //if (!!subData.uniqueEntryID.length && subData.subId[subData.subId.length-1]!==131 && subData.subId[subData.subId.length-1]!==239) {
-            // Le lien est à usage unique POUR CETTE APPLI (appli 1 ou appli 2) : on regarde si l'installation de cette appli a déjà été ouverte.
+            // Le lien d'installation de CETTE application (appli 1 ou appli 2) reste utilisable tant que l'application installée
+            // n'a pas été ouverte une première fois depuis son icône (le participant peut quitter la page, vérifier son écran d'accueil, revenir plus tard).
             var thisAppRole = app_settings.app_role || 'first';
-            var installedRoles = subData.installedAppRole || [];
-            var alreadyInstalledThisApp = (thisAppRole === 'second')
-                ? installedRoles.indexOf('second') !== -1
-                : (installedRoles.indexOf('first') !== -1 || subData.startTime.some(function (x) { return !!x; }));
+            var openedRoles = subData.appOpenedRoles || [];
+            var alreadyInstalledThisApp = (openedRoles.indexOf(thisAppRole) !== -1)
+                || (thisAppRole === 'first' && subData.startTime.some(function (x) { return !!x; }));
             if (app_settings.one_time_link && !isTestSubject(app_settings) && alreadyInstalledThisApp) { // les participants de test (settings.test_subjects) peuvent réutiliser leur lien
                 location.replace('./used_link.html')
             } else {

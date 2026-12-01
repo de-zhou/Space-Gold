@@ -20,17 +20,14 @@ window.app_settings = {
   app_role: "first",
   switch_day: 22,         // premier jour où la deuxième appli prend le relais
   app_url_path: "Space-Gold", // nom du dépôt GitHub de CETTE appli (sert à fabriquer les liens et les manifestes)
-  installation_next_step: { // bouton affiché sur la page d'installation de l'appli 1 (null pour l'appli 2)
-    url: "https://de-zhou.github.io/Space-Gold-2/index.html?subId={key}",
-    buttonText: "Étape suivante : installer la deuxième application"
-  },
+  installation_next_step: null, // pas de bouton sur la page d'installation : le participant reçoit le lien de l'appli 2 par mail
   roleScreens: {
     slipImage: "images/slip.jpg",             // appli 1, à partir du jour 22
     slipFallbackText: "Vous vous êtes trompé·e d’application.<br><br>Utilisez maintenant l’autre application Space Gold.",
     installOkImage: "images/install_ok.jpg",  // appli 2, toute première ouverture (contrôle d'installation)
-    installOkFallbackText: "Installation réussie ✓<br><br>Cette application ne sera utilisée qu’à partir de la 4e semaine.<br>Ne la supprimez pas.",
+    installOkFallbackText: "Installation réussie ✓<br><br>Cette application ne sera utilisée qu’à partir de la 4e semaine.<br>Ne la supprimez pas et ne la déplacez pas.<br><br>Retournez maintenant à l’autre application Space Gold.",
     notYetImage: "images/not_yet.jpg",        // appli 2, ouvertures suivantes avant le jour 22
-    notYetFallbackText: "Cette application n’est pas encore disponible.<br><br>Utilisez l’autre application Space Gold.",
+    notYetFallbackText: "Cette application n’est pas encore disponible.<br><br>Utilisez l’autre application Space Gold, placée à l’emplacement habituel.",
     // Rappel du changement d'application (appli 1) : une image par jour, après l'essai, avec un bouton de confirmation.
     // Chaque jour listé ici est confirmé séparément (le participant peut voir les deux).
     reminders: {
@@ -330,5 +327,5 @@ window.app_settings = {
   instructions_main_HTML_element: "instructions_iframe",
   App_HTML_title: function () { return this.app_display_name || this.context.replace(/_/g, ' ') },
   App_main_HTML_element: "main_container",
-  dataVarList: ["serial","uniqueEntryID","subId","group","context","day","isWin","isLoss","reward","baselineAccumulatedReward","resetContainer","resetContainerConfirmationTime","manipulationToday","activateManipulation","isUnderManipulation","hideOutcome","isFirstTime","todayInitialOutcomes","startTime","press1Time","press2Time","outcomeTime","endTime","manipulationAlertTime","showInstructions","instructionsStartedFlag","completedInstructions","isDemo","demoTrialNum","isDialogOn","coin_task_finish_status","endExperiment","manipulationConfirmationTime","manipCheckAlertTime","manipChecConfirmationTime","srbaiDay","simsDay","installedAppRole","secondAppOpenKind","switchReminderDay","localSessionId"]
+  dataVarList: ["serial","uniqueEntryID","subId","group","context","day","isWin","isLoss","reward","baselineAccumulatedReward","resetContainer","resetContainerConfirmationTime","manipulationToday","activateManipulation","isUnderManipulation","hideOutcome","isFirstTime","todayInitialOutcomes","startTime","press1Time","press2Time","outcomeTime","endTime","manipulationAlertTime","showInstructions","instructionsStartedFlag","completedInstructions","isDemo","demoTrialNum","isDialogOn","coin_task_finish_status","endExperiment","manipulationConfirmationTime","manipCheckAlertTime","manipChecConfirmationTime","srbaiDay","simsDay","installedAppRole","appOpenedRole","secondAppOpenKind","switchReminderDay","localSessionId"]
 }
