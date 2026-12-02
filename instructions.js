@@ -522,7 +522,7 @@ var settings = Object.assign({}, app_settings);
 		timeline: [
 			{
 				stimulus: '<p id="repeatOrContinueText">Nous allons maintenant vous poser quelques questions pour vérifier que les instructions sont claires.<br><br> \
-				Une bonne réponse sera marquée en vert. Une mauvaise réponse sera marquée en rouge et vous verrez immédiatement la bonne réponse en vert.<br>\
+				Une bonne réponse vous permettra de passer à la suite sans indication. Si vous sélectionnez la mauvaise réponse, la bonne réponse scintillera.<br>\
 				Pour pouvoir commencer à jouer, vous devez répondre correctement à toutes les questions.\
 				Si ce n’est pas le cas, vous devrez simplement revoir les instructions, puis refaire les questions.<br><br>\
 				Cliquez sur Commencer pour débuter les questions.<br>\
