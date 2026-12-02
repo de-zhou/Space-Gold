@@ -243,7 +243,7 @@ window.app_settings = {
     0: {
       a: "Nous avons préparé une démonstration avec un écran virtuel qui simule un smartphone.<br>Touchez l’application pour lancer votre vaisseau à la recherche d’or.",
       b: "Touchez maintenant la moitié basse de l’écran, puis la moitié haute, pour retirer la couche de glace et lancer la recherche d’or. Après quelques secondes de recherche, le résultat s’affiche.",
-      c: "Cette fois, vous avez trouvé de l’or !<br>Juste après, le message de fin apparaît (« À la prochaine ! »). Quand ce message s’affiche, cela signifie que le résultat de la recherche a bien été enregistré et que vous pouvez quitter l’application. Pour quitter l’application dans cette démonstration, touchez le bouton d’accueil du smartphone virtuel."
+      c: "Vous avez trouvé de l’or !<br>Juste après, le message de fin apparaît (« À la prochaine ! »). Quand ce message s’affiche, cela signifie que le résultat de la recherche a bien été enregistré et que vous pouvez quitter l’application. Pour quitter l’application dans cette démonstration, touchez le bouton d’accueil du smartphone virtuel."
     },
     1: "Vous allez maintenant entrer (et sortir) de l’application une nouvelle fois. Chaque entrée se déroule exactement de la même façon : vous touchez la moitié basse puis la moitié haute de l’écran, et le résultat s’affiche."
   },
